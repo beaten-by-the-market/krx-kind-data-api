@@ -11,7 +11,7 @@
 # |---|---|
 # | 무상증자결정 공시와 **공시 시각** | KIND 공시 상세검색 `disclosure_details`(공시제목 `무상증자결정`), 원본·정정 모두 받아 정정 표시로 구분 |
 # | 발행비율(1주당 신주배정 주식수)·신주배정기준일 | 공시 **본문** 표 (`resolve_content_url` → 본문 HTML) |
-# | 주가 | KRX `individual_price_trend` **수정주가** (krx-data-api, 로그인 필요) |
+# | 주가 | KRX `individual_price_trend` **수정주가** (krx-data-api) |
 # | 시장 수익률 | KRX `equity_index` 코스피·코스닥 지수 → 시장 대비 **초과수익** |
 # | 종목코드 ↔ 표준코드 | KRX `all_stock_price` 하루치(전 종목 한 번 호출) |
 

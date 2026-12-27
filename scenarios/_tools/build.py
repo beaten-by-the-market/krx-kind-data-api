@@ -10,10 +10,9 @@
 빌더가 하는 일
 1. 첫 markdown 셀 아래에 "Colab에서 열기" 배지와 준비 셀 2개를 넣는다.
    - Colab일 때만 패키지 설치(krx-kind-data-api, krx-data-api 를 GitHub에서, 한글 폰트)
-   - 공통 헬퍼(_tools/kind_helper.py 내용 그대로). Colab Secrets 의 KRX_ID/KRX_PW 를 환경변수로 넣는다.
+   - 공통 헬퍼(_tools/kind_helper.py 내용 그대로)
 2. 노트북을 실제로 실행해 출력까지 저장한다(--no-exec 이면 실행 안 함).
-   실행 폴더는 레포 루트다. 로컬에서는 편집 가능 설치된 krx-data-api 가 자기 레포의 .env 에서
-   KRX_ID/KRX_PW 를 읽는다. 자격증명 값은 출력에 남지 않는다.
+   실행 폴더는 레포 루트다. KIND·KRX 모두 로그인이 필요 없다.
 
 사용
     python scenarios/_tools/build.py                          # 전체
@@ -85,8 +84,7 @@ def build(src_path: Path, execute: bool = True) -> Path:
     badge = f"[![Colab에서 열기](https://colab.research.google.com/assets/colab-badge.svg)]({url})"
     helper = (HERE / "kind_helper.py").read_text(encoding="utf-8").strip()
     setup_md = ("## 0. 준비\n"
-                "KIND(공시)는 로그인 없이 되지만, KRX 정보데이터시스템(시세·지수)은 2026-09부터 로그인이 필요합니다. "
-                "Colab 왼쪽 🔑(Secrets)에 `KRX_ID`, `KRX_PW`를 등록하고 이 노트북의 액세스를 켠 뒤 "
+                "KIND(공시)와 KRX 정보데이터시스템(시세·지수) 모두 로그인이나 계정이 필요 없습니다(KRX는 2026-12-25부터). "
                 "아래 두 셀을 실행하세요. 두 번째 셀은 모든 시나리오에 공통인 헬퍼입니다(접어 두어도 됩니다).")
 
     nb = nbformat.v4.new_notebook()

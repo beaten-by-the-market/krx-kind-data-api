@@ -1,10 +1,7 @@
 # ── KIND·KRX 헬퍼 (모든 시나리오 노트북 공통) ─────────────────────────────
-# KIND(kind.krx.co.kr, 공시)는 로그인 없이 됩니다.
-# KRX 정보데이터시스템(data.krx.co.kr, 시세·지수)은 2026-09부터 로그인이 필요합니다.
-#   Colab: 왼쪽 🔑(Secrets)에 KRX_ID, KRX_PW 를 넣고 "노트북 액세스"를 켜세요.
-#   로컬: 환경변수 KRX_ID/KRX_PW 또는 .env (krx-data-api 가 작업 폴더와 자기 레포의 .env 를 읽음).
-# 아이디·비밀번호 값은 출력하지 않습니다.
-import io, os, re, sys, time
+# KIND(kind.krx.co.kr, 공시)와 KRX 정보데이터시스템(data.krx.co.kr, 시세·지수) 모두
+# 로그인이 필요 없습니다(KRX는 2026-12-25부터).
+import io, re, sys, time
 from datetime import date, datetime, timedelta
 
 import numpy as np
@@ -12,17 +9,6 @@ import pandas as pd
 import requests
 
 IN_COLAB = "google.colab" in sys.modules
-if IN_COLAB:
-    from google.colab import userdata
-    for _k in ("KRX_ID", "KRX_PW"):
-        try:
-            _v = userdata.get(_k)
-        except Exception:
-            _v = None
-        if _v:
-            os.environ[_k] = _v
-    if not (os.environ.get("KRX_ID") and os.environ.get("KRX_PW")):
-        print("⚠️ Colab Secrets 에 KRX_ID / KRX_PW 가 없습니다. 시세·지수 호출이 LOGOUT 오류로 실패합니다.")
 
 import krx_kind_data_api as kind
 from krx_data_api import fetch as krx_fetch
@@ -90,7 +76,7 @@ def disclosure_tables(acptno):
         return []
 
 
-# ── KRX 시세·지수 (krx-data-api, 로그인 필요) ────────────────────────────
+# ── KRX 시세·지수 (krx-data-api) ────────────────────────────
 INDEX_CODES = {"KOSPI": ("1", "001"), "KOSDAQ": ("2", "001")}
 
 
@@ -160,5 +146,4 @@ except ImportError:
         plt.rcParams["font.family"] = "AppleGothic"
 plt.rcParams["axes.unicode_minus"] = False
 
-print("KIND·KRX 준비 완료", "(Colab)" if IN_COLAB else "(로컬)",
-      "| KRX 로그인 정보:", "있음" if os.environ.get("KRX_ID") and os.environ.get("KRX_PW") else "없음")
+print("KIND·KRX 준비 완료", "(Colab)" if IN_COLAB else "(로컬)")

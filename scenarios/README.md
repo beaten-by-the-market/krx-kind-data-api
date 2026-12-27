@@ -10,9 +10,7 @@ GitHub에서 바로 읽을 수 있고, 배지를 누르면 Colab에서 다시 �
 ## Colab에서 실행
 
 1. 노트북 맨 위 **Colab에서 열기** 배지를 누릅니다.
-2. 왼쪽 🔑(Secrets)에 `KRX_ID`, `KRX_PW`(data.krx.co.kr 계정)를 넣고 노트북 액세스를 켭니다.
-   KRX 정보데이터시스템은 2026-09부터 로그인이 필요합니다. KIND는 로그인이 필요 없습니다.
-3. 위에서부터 실행합니다. 첫 셀이 이 레포와 [krx-data-api](https://github.com/beaten-by-the-market/krx-data-api)를 GitHub에서 설치합니다.
+2. 위에서부터 실행합니다. 첫 셀이 이 레포와 [krx-data-api](https://github.com/beaten-by-the-market/krx-data-api)를 GitHub에서 설치합니다.
 
 ## 폴더 구조
 
@@ -38,6 +36,5 @@ python scenarios/_tools/show.py scenarios/1_disclosure_events/01_bonus_issue_eve
 
 - `.ipynb`는 손으로 고치지 말고 `_src`의 원본을 고친 뒤 다시 빌드합니다.
 - `kind_helper.py`를 바꾸면 모든 노트북을 다시 빌드합니다(`python scenarios/_tools/build.py`).
-- 로컬 실행의 KRX 로그인은 환경변수 `KRX_ID`/`KRX_PW` 또는 `.env`에서 읽습니다. krx-data-api를 편집 가능
-  설치(`pip install -e`)했다면 그 레포의 `.env`도 읽습니다.
+- KIND와 KRX 정보데이터시스템 모두 로그인이 필요 없습니다(KRX는 2026-12-25부터).
 - KIND는 과한 호출에 민감해서 헬퍼가 요청 사이에 1.2초씩 쉽니다(분당 50요청 안쪽).
